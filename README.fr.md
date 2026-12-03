@@ -10,9 +10,11 @@
 
 - **Les dépôts non assurés sont la fragilité dominante.** Sur 290 banques américaines cotées, une part plus élevée de dépôts au-delà de la garantie fédérale de 250 000 $ est associée à un rendement anormal cumulé (CAR) plus négatif pendant la crise : environ **−0,5 à −1,3 point de CAR pour 10 points de dépôts non assurés** en plus, selon l'estimateur.
 - **Le résultat est robuste.** Il tient dans **14 spécifications sur 15** (MCO, écarts types HC3, retrait des points influents, M-estimateurs de Huber et bicarré, autres fenêtres d'événement et marché de référence, mesure composée BHAR, fenêtre d'estimation de 120 séances, contrôle quadratique de la taille), dans un **test par permutation de Freedman-Lane** (p = 0,001) et dans un ***wild bootstrap* restreint avec statistique t HC3** (p = 0,002), qui tient compte de l'hétéroscédasticité sans hypothèse de loi. C'est la seule hypothèse principale qui résiste à une **correction de Holm** pour tests multiples. Le lasso le retient comme principale variable.
-- **La perte latente sur titres n'explique pas la sanction en moyenne.** Malgré son rôle central dans la faillite de SVB, elle n'est significative dans aucune des 11 spécifications. Le capital n'a protégé que pendant la panique initiale et face aux banques régionales.
-- **Les ratios de bilan identifient rétrospectivement les faillites.** Estimé *sans* SVB, Signature Bank et First Republic, le modèle les classe toutes parmi les **4 % de banques les plus fragiles** à partir de leur seul bilan de décembre 2022 (rangs 1, 3 et 11 sur 293). Parmi les banques du décile le plus fragile, 41 % ont réellement été parmi les plus sanctionnées, environ quatre fois un classement au hasard. Le modèle étant estimé sur la même crise, c'est un **signal de vulnérabilité**, pas la preuve d'une capacité prédictive pour d'autres crises ; un classement selon les seuls dépôts non assurés donne un résultat proche (précision de 34 % contre 41 % pour le modèle complet) : l'essentiel du signal vient de ce seul ratio.
+- **La perte latente sur titres n'explique pas la sanction en moyenne.** Malgré son rôle central dans la faillite de SVB, elle n'est significative dans aucune des 13 spécifications. Le capital n'a protégé que pendant la panique initiale et face aux banques régionales.
+- **Les ratios de bilan identifient rétrospectivement les faillites.** Estimé *sans* SVB, Signature Bank et First Republic, le modèle les classe toutes parmi les **4 % de banques les plus fragiles** à partir de leur seul bilan de décembre 2022 (Signature 1re, SVB 3e, First Republic 11e sur 293). Parmi les banques du décile le plus fragile, 41 % ont réellement été parmi les plus sanctionnées, environ quatre fois un classement au hasard. Le modèle étant estimé sur la même crise, c'est un **signal de vulnérabilité**, pas la preuve d'une capacité prédictive pour d'autres crises ; un classement selon les seuls dépôts non assurés donne un résultat proche (précision de 34 % contre 41 % pour le modèle complet) : l'essentiel du signal vient de ce seul ratio.
 - **Des limites assumées.** Les ratios de bilan expliquent des tendances moyennes (R² de 7 à 11 %), pas des cas individuels : le R² en validation croisée est négatif. Les banques de conservation de titres (State Street, Northern Trust) sont des faux positifs : la *nature* des dépôts compte, pas seulement leur montant.
+
+![Dépôts non assurés et taille face au CAR : droite MCO contre courbes LOESS](figures/6_loess.png)
 
 ![Classement hors échantillon des trois faillites](figures/8_hors_echantillon.png)
 
@@ -22,7 +24,7 @@
 |---|---|---|
 | Question principale | Les fragilités de bilan d'avant la crise expliquent le CAR de crise | Oui, principalement par les dépôts non assurés |
 | Question secondaire 1 | **H1** dépôts non assurés (−), **H2** perte latente (−), **H1 × H2** interaction (−), **H3** capital (+) | H1 validée ; H2 et interaction rejetées ; H3 conditionnelle |
-| Question secondaire 2 | Les résultats sont robustes aux estimateurs, aux points extrêmes et à la mesure du CAR | Oui pour H1 (11/12) |
+| Question secondaire 2 | Les résultats sont robustes aux estimateurs, aux points extrêmes et à la mesure du CAR | Oui pour H1 (14/15) |
 | Question secondaire 3 | Un modèle estimé sans les faillites les aurait repérées | Oui, rétrospectivement (4 % les plus fragiles) |
 
 ## Données
@@ -80,7 +82,7 @@ Python 3.12 · pandas · NumPy · requests, requests-cache · yfinance · statsm
 - Les données FDIC ne distinguent pas les dépôts non assurés opérationnels (stables) des dépôts volatils.
 - La perte latente n'est mesurée que sur les titres détenus jusqu'à l'échéance, pas sur les prêts à taux fixe.
 - Le test hors échantillon porte sur d'autres banques, pas sur une autre période : un modèle d'alerte précoce devrait être validé sur un autre épisode de tension.
-- Toutes les banques partagent la même date d'événement : leurs rendements anormaux sont corrélés, ce qui peut sous-estimer les écarts types (atténué par le CAR relatif à KRE et par les tests de permutation et de bootstrap).
+- Toutes les banques partagent la même date d'événement : leurs rendements anormaux sont corrélés, ce qui peut sous-estimer les écarts types La constante absorbe le choc commun et le CAR relatif à KRE retire la composante sectorielle, mais les tests de permutation et de bootstrap supposent des erreurs indépendantes et ne corrigent pas cette corrélation.
 
 ## Références
 

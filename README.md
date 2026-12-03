@@ -10,9 +10,11 @@
 
 - **Uninsured deposits are the dominant fragility.** Across 290 listed U.S. banks, a higher share of deposits above the $250,000 federal guarantee is associated with a more negative cumulative abnormal return (CAR) during the crisis: about **−0.5 to −1.3 percentage points of CAR per 10 points of uninsured deposits**, depending on the estimator.
 - **The result is robust.** It holds in **14 of 15 specifications** (OLS, HC3 standard errors, influential points removed, Huber and Tukey bisquare M-estimators, alternative event windows and benchmark, a compounded measure (BHAR), a 120-day estimation window, quadratic size control), in a **Freedman–Lane permutation test** (p = 0.001) and in a **restricted wild bootstrap with HC3 t-statistics** (p = 0.002), which accounts for heteroskedasticity without any distributional assumption. It is the only main hypothesis that survives a **Holm correction** for multiple testing. The lasso selects it as the main variable.
-- **Unrealized securities losses do not explain the sanction on average.** Despite their central role at SVB, they are significant in none of 11 specifications. Capital protected banks only during the initial panic and relative to regional peers.
-- **Balance-sheet ratios retrospectively identify the failures.** Estimated *without* SVB, Signature Bank and First Republic, the model ranks all three among the **4 % most fragile banks** using only their December 2022 balance sheet (ranks 1, 3 and 11 out of 293). Among banks in the top fragility decile, 41 % were actually among the most sanctioned, about four times a random ranking. Because the model is estimated on the same crisis, this is a **vulnerability signal**, not proof of predictive power for future crises; a ranking on uninsured deposits alone gives a similar result (34 % precision versus 41 % for the full model): most of the signal comes from that single ratio.
+- **Unrealized securities losses do not explain the sanction on average.** Despite their central role at SVB, they are significant in none of 13 specifications. Capital protected banks only during the initial panic and relative to regional peers.
+- **Balance-sheet ratios retrospectively identify the failures.** Estimated *without* SVB, Signature Bank and First Republic, the model ranks all three among the **4 % most fragile banks** using only their December 2022 balance sheet (Signature 1st, SVB 3rd, First Republic 11th out of 293). Among banks in the top fragility decile, 41 % were actually among the most sanctioned, about four times a random ranking. Because the model is estimated on the same crisis, this is a **vulnerability signal**, not proof of predictive power for future crises; a ranking on uninsured deposits alone gives a similar result (34 % precision versus 41 % for the full model): most of the signal comes from that single ratio.
 - **Honest limits.** Balance-sheet ratios explain average patterns (R² of 7–11 %), not individual outcomes: cross-validated R² is negative. Custody banks (State Street, Northern Trust) are false positives: the *nature* of deposits matters, not only their amount.
+
+![Uninsured deposits and size against the CAR: OLS line versus LOESS curves](figures/6_loess.png)
 
 ![Out-of-sample ranking of the three failed banks](figures/8_hors_echantillon.png)
 
@@ -22,7 +24,7 @@
 |---|---|---|
 | Main question | Pre-crisis balance-sheet fragilities explain the crisis CAR | Yes, mainly through uninsured deposits |
 | Secondary question 1 | **H1** uninsured deposits (−), **H2** unrealized losses (−), **H1 × H2** interaction (−), **H3** capital (+) | H1 validated; H2 and interaction rejected; H3 conditional |
-| Secondary question 2 | Results are robust to estimators, outliers and CAR measures | Yes for H1 (11/12) |
+| Secondary question 2 | Results are robust to estimators, outliers and CAR measures | Yes for H1 (14/15) |
 | Secondary question 3 | A model estimated without the failed banks would have flagged them | Yes, retrospectively (top 4 %) |
 
 ## Data
@@ -82,7 +84,7 @@ Python 3.12 · pandas · NumPy · requests, requests-cache · yfinance · statsm
 - FDIC data do not distinguish operational (stable) from volatile uninsured deposits.
 - Unrealized losses are measured on held-to-maturity securities only, not on fixed-rate loans.
 - The out-of-sample test is across banks, not across time: an early-warning model should be validated on another stress episode.
-- All banks share the same event date, so abnormal returns are cross-correlated and standard errors may be understated (mitigated by the KRE benchmark and the permutation and bootstrap tests).
+- All banks share the same event date, so abnormal returns are cross-correlated and standard errors may be understated The intercept absorbs the common shock and the KRE benchmark removes the sector component, but the permutation and bootstrap tests assume independent errors and do not correct for this correlation.
 
 ## References
 
