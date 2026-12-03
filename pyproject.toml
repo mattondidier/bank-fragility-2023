@@ -4,16 +4,40 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fragility"
-version = "0.1.0"
+version = "1.0.0"
+description = "Bank Fragility Audit: balance-sheet fragilities and the stock-market sanction of U.S. banks in March 2023"
+readme = "README.md"
 requires-python = ">=3.10"
+authors = [{ name = "Didier Matton" }]
 dependencies = [
     "numpy",
     "pandas",
+    "scipy",
+    "statsmodels",
+    "scikit-learn",
+    "matplotlib",
+    "seaborn",
     "requests",
     "requests-cache",
     "yfinance",
     "python-dotenv",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B"]
+ignore = ["E741", "B905"]
+

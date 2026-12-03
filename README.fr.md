@@ -2,6 +2,8 @@
 
 **Les fragilités visibles dans le bilan des banques avant la crise expliquent-elles quelles banques la bourse a le plus sanctionnées en mars 2023 ?**
 
+[![tests](https://github.com/mattondidier/bank-fragility-2023/actions/workflows/tests.yml/badge.svg)](https://github.com/mattondidier/bank-fragility-2023/actions/workflows/tests.yml)
+
 *[English version](README.md)*
 
 ---
@@ -54,8 +56,19 @@
 ├── notebooks/
 │   ├── 01_construction_donnees.ipynb   # API, échantillon, biais du survivant, sauvegarde des données
 │   └── 02_analyse.ipynb                # CAR, régressions, diagnostics, robustesse, test hors échantillon
+├── src/fragility/                      # paquet Python : les fonctions des notebooks, testées
+│   ├── config.py                       # dates, fenêtres, seuils, formule, tables de classement manuel
+│   ├── donnees.py                      # API FDIC, SEC, Yahoo Finance, Tiingo ; sauvegarde et relecture
+│   ├── evenement.py                    # modèle de marché, CAR, BHAR
+│   ├── variables.py                    # ratios de bilan, transformations
+│   ├── regression.py                   # MCO, diagnostics, corrections, synthèse, correction de Holm
+│   ├── inference.py                    # permutation de Freedman-Lane, wild bootstrap HC3
+│   ├── hors_echantillon.py             # classement, référence naïve, précision
+│   ├── figures.py                      # thème graphique et tracés
+│   └── pipeline.py                     # chaîne d'analyse complète (python -m fragility)
+├── tests/                              # pytest, sur données simulées (aucun appel d'API)
 ├── figures/                            # tous les graphiques (PNG)
-├── src/fragility/                      # paquet (phase d'industrialisation)
+├── .github/workflows/tests.yml         # intégration continue : ruff et pytest à chaque push
 ├── pyproject.toml / requirements.txt
 └── .env.example                        # identité SEC et clé Tiingo
 ```
@@ -72,9 +85,19 @@ cp .env.example .env                                # puis renseigner SEC_USER_A
 
 Lancer `01_construction_donnees.ipynb` (il écrit `data/`, non versionné car les cours Tiingo ne peuvent pas être redistribués), puis `02_analyse.ipynb`.
 
+Une fois `data/` constitué, toute l'analyse se relance sans ouvrir de notebook :
+
+```bash
+python -m fragility             # tableaux de résultats dans resultats/ (synthèse, Holm, test hors échantillon)
+python -m fragility --figures   # régénère aussi les figures du README
+pip install -e ".[dev]" && pytest   # tests sur données simulées
+```
+
+Sur les mêmes données, le paquet reproduit à l'identique les résultats du notebook 02 (CAR, 13 spécifications, tests par simulation, correction de Holm, classements).
+
 ## Outils
 
-Python 3.12 · pandas · NumPy · requests, requests-cache · yfinance · statsmodels · scikit-learn · SciPy · Matplotlib · seaborn
+Python 3.12 · pandas · NumPy · requests, requests-cache · yfinance · statsmodels · scikit-learn · SciPy · Matplotlib · seaborn · pytest · ruff · GitHub Actions
 
 ## Limites et pistes
 
