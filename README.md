@@ -8,7 +8,7 @@
 
 ## Key findings
 
-- **Uninsured deposits are the dominant fragility.** Across 290 listed U.S. banks, a higher share of deposits above the $250,000 federal guarantee is associated with a more negative cumulative abnormal return (CAR) during the crisis: about **−0.5 to −1.3 percentage points of CAR per 10 points of uninsured deposits**, depending on the estimator.
+- **Uninsured deposits are the dominant fragility.** Across 290 listed U.S. bank holding companies, a higher share of deposits above the $250,000 federal guarantee is associated with a more negative cumulative abnormal return (CAR) during the crisis: about **−0.5 to −1.3 percentage points of CAR per 10 points of uninsured deposits**, depending on the estimator.
 - **The result is robust.** It holds in **14 of 15 specifications** (OLS, HC3 standard errors, influential points removed, Huber and Tukey bisquare M-estimators, alternative event windows and benchmark, a compounded measure (BHAR), a 120-day estimation window, quadratic size control), in a **Freedman–Lane permutation test** (p = 0.001) and in a **restricted wild bootstrap with HC3 t-statistics** (p = 0.002), which accounts for heteroskedasticity without any distributional assumption. It is the only main hypothesis that survives a **Holm correction** for multiple testing. The lasso selects it as the main variable.
 - **Unrealized securities losses do not explain the sanction on average.** Despite their central role at SVB, they are significant in none of 13 specifications. Capital protected banks only during the initial panic and relative to regional peers.
 - **Balance-sheet ratios retrospectively identify the failures.** Estimated *without* SVB, Signature Bank and First Republic, the model ranks all three among the **4 % most fragile banks** using only their December 2022 balance sheet (Signature 1st, SVB 3rd, First Republic 11th out of 293). Among banks in the top fragility decile, 41 % were actually among the most sanctioned, about four times a random ranking. Because the model is estimated on the same crisis, this is a **vulnerability signal**, not proof of predictive power for future crises; a ranking on uninsured deposits alone gives a similar result (34 % precision versus 41 % for the full model): most of the signal comes from that single ratio.
@@ -36,7 +36,7 @@
 | **Yahoo Finance** (`yfinance`) | Adjusted daily prices, Feb 2022 – May 2023, banks still listed, SPY and KRE | API |
 | **Tiingo** | Adjusted daily prices of **delisted banks** (failures and acquisitions since 2023) | REST API, free key |
 
-**Sample construction (survivorship bias corrected).** 999 banks above $1 bn of assets → 946 holding groups → 314 groups listed in March 2023, **including 62 that have since failed or been acquired** → 306 with usable prices → 290 in the estimation sample (SVB, Signature and First Republic kept aside for the out-of-sample test; illiquid stocks and one insurer removed). Prices of failed banks are truncated at their last exchange trading day (e.g. SVB on 09/03/2023), excluding stale and over-the-counter prices.
+**Sample construction (survivorship bias corrected).** 999 banks above $1 bn of assets → 946 holding groups → 314 groups listed in March 2023, **including 62 that have since failed or been acquired** → 306 with usable prices → 290 in the estimation sample (SVB, Signature and First Republic kept aside for the out-of-sample test; illiquid stocks and one insurer removed). Prices of failed banks are truncated at their last exchange trading day (e.g. SVB on 09/03/2023), excluding stale and over-the-counter prices. The unit of analysis is the listed holding company; its balance-sheet ratios are those of its main FDIC-insured bank (Call Report), which the stock price reflects together with any non-bank activities.
 
 ## Methods
 
@@ -81,6 +81,7 @@ Python 3.12 · pandas · NumPy · requests, requests-cache · yfinance · statsm
 ## Limitations and next steps
 
 - Low individual predictive power; the ratios identify average patterns.
+- Balance-sheet ratios come from the main bank's Call Report, not from consolidated holding-company statements (FR Y-9C): for diversified groups, the stock also prices activities the ratios do not capture.
 - FDIC data do not distinguish operational (stable) from volatile uninsured deposits.
 - Unrealized losses are measured on held-to-maturity securities only, not on fixed-rate loans.
 - The out-of-sample test is across banks, not across time: an early-warning model should be validated on another stress episode.
